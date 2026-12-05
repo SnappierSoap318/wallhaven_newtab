@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+  <script src="wallpaper-cache.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="shortcuts.js" defer></script>
+  <script src="depth-clock.js" defer></script>
+  <script src="clock-editor.js" defer></script>
+  <script src="newtab.js" defer></script>
+</head>
+<body>
+  <img id="wallpaper" alt="" hidden>
+  <main id="home" hidden>
+    <section id="widgets" aria-label="Widgets" hidden>
+      <div id="clock-face">
+        <time id="clock-date"></time>
+        <time id="clock"></time>
+      </div>
+      <form id="search-form" role="search">
+        <input name="terms" type="search" placeholder="Search the web" aria-label="Search the web" required>
+        <button>Search</button>
+      </form>
+    </section>
+    <section id="shortcuts" aria-label="Shortcuts" hidden>
+      <div id="site-links"><button id="add-shortcut" type="button" title="Add shortcut" aria-label="Add shortcut">+</button></div>
+    </section>
+    <section id="stories" hidden>
+      <h2>Stories <small>BBC NEWS</small></h2>
+      <div id="story-links" class="links"></div>
+    </section>
+  </main>
+  <footer>
+    <span id="status" role="status">Loading wallpaper…</span>
+    <a id="source" title="View wallpaper on Wallhaven" aria-label="View wallpaper on Wallhaven" hidden>
+      <img src="wallhaven.ico" alt="" width="16" height="19">
+    </a>
+    <button id="retry" type="button" title="Retry loading wallpaper" aria-label="Retry loading wallpaper" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6 M20 10a8 8 0 1 0 0 5"/></svg>
+    </button>
+    <button id="skip" type="button" title="Next wallpaper" aria-label="Next wallpaper" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6 M20 10a8 8 0 1 0 0 5"/></svg>
+    </button>
+    <button id="edit-clock" type="button" title="Edit clock" aria-label="Edit clock" aria-haspopup="dialog" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+    </button>
+    <button id="settings" type="button" title="Wallpaper settings" aria-label="Wallpaper settings" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m10 3-.5 2.2-1.7 1L5.6 5.6l-2 3.5 1.7 1.6v2.6l-1.7 1.6 2 3.5 2.2-.6 1.7 1L10 21h4l.5-2.2 1.7-1 2.2.6 2-3.5-1.7-1.6v-2.6l1.7-1.6-2-3.5-2.2.6-1.7-1L14 3z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </footer>
+  <dialog aria-labelledby="settings-title">
+    <form id="preferences">
+      <header>
+        <small>WALLHAVEN / NEW TAB</small>
+        <h1 id="settings-title">Wallpaper settings</h1>
+      </header>
+      <fieldset>
+        <legend>New tab sections</legend>
+        <label><input type="checkbox" name="sections" value="shortcuts"> Easy access</label>
+        <label><input type="checkbox" name="sections" value="widgets"> Widgets</label>
+        <label><input type="checkbox" name="sections" value="stories"> Stories</label>
+      </fieldset>
+      <fieldset>
+        <legend>Categories</legend>
+        <label><input type="checkbox" name="categories" value="general"> General</label>
+        <label><input type="checkbox" name="categories" value="anime"> Anime</label>
+        <label><input type="checkbox" name="categories" value="people"> People</label>
+      </fieldset>
+      <fieldset>
+        <legend>Content ratings</legend>
+        <label><input type="checkbox" name="purity" value="sfw"> SFW</label>
+        <label><input type="checkbox" name="purity" value="sketchy"> Sketchy</label>
+        <label><input type="checkbox" name="purity" value="nsfw"> NSFW</label>
+      </fieldset>
+      <label>Search tags or keywords (comma-separated)
+        <input name="query" type="search" placeholder="e.g. mountains -snow, night sky, forests" aria-describedby="query-help">
+      </label>
+      <p id="query-help">Each comma starts a separate search. A wallpaper can come from any one of them.</p>
+      <div class="columns">
+        <label>Choose from
+          <select name="sorting">
+            <option value="random">Random results</option>
+            <option value="date_added">Latest uploads</option>
+            <option value="toplist">Monthly top list</option>
+            <option value="favorites">Most favorited</option>
+          </select>
+        </label>
+        <label>Minimum resolution
+          <select name="resolution">
+            <option value="">Any resolution</option>
+            <option>1920x1080</option><option>2560x1440</option><option>3840x2160</option>
+          </select>
+        </label>
+        <label>Orientation
+          <select name="ratio">
+            <option value="">Any orientation</option>
+            <option value="landscape">Landscape</option>
+            <option value="portrait">Portrait</option>
+          </select>
+        </label>
+        <label>Image placement
+          <select name="fit">
+            <option value="cover">Fill screen (crop)</option>
+            <option value="contain">Fit entire image</option>
+          </select>
+        </label>
+        <label>Background theme
+          <select name="theme">
+            <option value="glass">Clear glass · original colors</option>
+            <option value="dusk">Dusk · warm tones</option>
+            <option value="midnight">Midnight · cool and dim</option>
+          </select>
+        </label>
+      </div>
+      <label>Wallhaven API key (optional)
+        <input name="apiKey" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <p>Required for NSFW images. Stored in this Firefox profile. <a href="https://wallhaven.cc/settings/account" target="_blank" rel="noreferrer">Get your key ↗</a></p>
+      <div class="actions">
+        <span id="form-error" role="alert"></span>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit">Apply</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="shortcut-dialog" aria-labelledby="shortcut-heading">
+    <form id="shortcut-form">
+      <h2 id="shortcut-heading">Add shortcut</h2>
+      <label>Name <input name="label" placeholder="Site name" maxlength="160"></label>
+      <label>Website <input name="address" placeholder="example.com" required inputmode="url" spellcheck="false"></label>
+      <label class="pin-option"><input name="pinned" type="checkbox"> Pin to the front</label>
+      <span id="shortcut-error" role="alert"></span>
+      <div class="actions">
+        <button type="button" id="remove-shortcut">Remove</button>
+        <button type="button" id="cancel-shortcut">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="clock-editor" aria-labelledby="clock-editor-title">
+    <form id="clock-controls">
+      <h2 id="clock-editor-title">Edit clock</h2>
+      <label>Size <input name="size" type="range" min="40" max="125" value="100"></label>
+      <label>Horizontal position <input name="horizontal" type="range" min="0" max="100" value="50"></label>
+      <label>Distance from top <input name="topOffset" type="range" min="0" max="40" value="10"></label>
+      <label>Opacity <input name="opacity" type="range" min="40" max="100" value="90"></label>
+      <label class="date-option"><input name="showDate" type="checkbox" checked> Show date</label>
+      <span role="alert" id="clock-editor-error"></span>
+      <div class="actions">
+        <button type="reset">Reset</button>
+        <button type="button" id="cancel-clock">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 2,
+  "content_security_policy": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+  "name": "Wallhaven New Tab",
+  "version": "1.2.0",
+  "description": "Show a random Wallhaven wallpaper whenever you open a new tab.",
+  "permissions": ["storage", "https://wallhaven.cc/*", "https://w.wallhaven.cc/*"],
+  "optional_permissions": ["topSites", "search", "https://feeds.bbci.co.uk/*"],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}

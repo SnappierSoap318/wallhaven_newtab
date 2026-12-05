@@ -1,0 +1,7 @@
+U-2-Netp by Xuebin Qin et al., Apache-2.0.
+ONNX conversion distributed by BritishWerewolf:
+https://huggingface.co/BritishWerewolf/U-2-Netp/tree/7112208dbac3a3642496c8d54e2f0f9bb3dc1dc8
+
+ONNX Runtime Web 1.14.0 by Microsoft, MIT.
+The JavaScript and single-threaded SIMD WebAssembly binaries are from:
+https://unpkg.com/onnxruntime-web@1.14.0/dist/
